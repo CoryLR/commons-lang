@@ -539,10 +539,6 @@ public class StringUtils {
         }
         final int firstCodepoint = str.codePointAt(0);
         final int newCodePoint = Character.toTitleCase(firstCodepoint);
-        if (firstCodepoint == newCodePoint) {
-            // already capitalized
-            return str;
-        }
         final int[] newCodePoints = str.codePoints().toArray();
         newCodePoints[0] = newCodePoint; // copy the first code point
         return new String(newCodePoints, 0, newCodePoints.length);
@@ -3570,6 +3566,9 @@ public class StringUtils {
      * @since 3.5
      */
     public static boolean isMixedCase(final CharSequence cs) {
+        if (cs == null) {
+            return false;
+        }
         if (isEmpty(cs) || cs.length() == 1) {
             return false;
         }
@@ -8642,7 +8641,7 @@ public class StringUtils {
                 newCodePoint = oldCodepoint;
             }
             newCodePoints[outOffset++] = newCodePoint;
-            i += Character.charCount(newCodePoint);
+            i += Character.charCount(oldCodepoint);
         }
         return new String(newCodePoints, 0, outOffset);
     }
