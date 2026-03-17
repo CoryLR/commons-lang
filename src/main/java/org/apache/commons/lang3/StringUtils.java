@@ -539,6 +539,10 @@ public class StringUtils {
         }
         final int firstCodepoint = str.codePointAt(0);
         final int newCodePoint = Character.toTitleCase(firstCodepoint);
+        if (firstCodepoint == newCodePoint) {
+            // already capitalized
+            return str;
+        }
         final int[] newCodePoints = str.codePoints().toArray();
         newCodePoints[0] = newCodePoint; // copy the first code point
         return new String(newCodePoints, 0, newCodePoints.length);
