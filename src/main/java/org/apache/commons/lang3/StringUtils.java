@@ -3570,6 +3570,9 @@ public class StringUtils {
      * @since 3.5
      */
     public static boolean isMixedCase(final CharSequence cs) {
+        if (cs == null) {
+            return false;
+        }
         if (isEmpty(cs) || cs.length() == 1) {
             return false;
         }
@@ -8642,7 +8645,7 @@ public class StringUtils {
                 newCodePoint = oldCodepoint;
             }
             newCodePoints[outOffset++] = newCodePoint;
-            i += Character.charCount(newCodePoint);
+            i += Character.charCount(oldCodepoint);
         }
         return new String(newCodePoints, 0, outOffset);
     }
